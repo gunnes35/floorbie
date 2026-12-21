@@ -103,6 +103,11 @@ main{grid-area:main;position:relative;overflow:hidden;background:#fbfaf7}
 .tg input{accent-color:#c8371e;width:16px;height:16px;margin:0}
 #zoom{position:absolute;right:10px;bottom:46px;display:flex;flex-direction:column;gap:4px}
 #zoom button{width:40px;height:40px;border-radius:10px;border:1px solid #d9d4cc;background:#fff;color:#151412;font-size:18px;font-weight:600;display:grid;place-items:center}
+#qbar{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;display:none;gap:6px;background:#151412;padding:6px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5}
+#qbar.on{display:flex}
+#qbar button{border:0;background:#2c2a27;color:#fff;border-radius:10px;padding:8px 12px;min-height:42px;font-weight:600;font-size:14px;white-space:nowrap}
+#qbar button.pri{background:#c8371e}#qbar button.dan{background:transparent;color:#ffb3a3}
+@media (max-width:760px){#qbar{bottom:94px}}
 #hint{position:absolute;left:0;right:0;bottom:0;padding:9px 14px;background:rgba(21,20,18,.86);color:#fff;font-size:13.5px}
 #sideBtn{display:none;position:absolute;right:10px;top:78px;background:#151412;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px}
 @media (max-width:760px){#sideBtn{display:block}#zoom{bottom:52px}#toggles{left:30px;right:58px;bottom:50px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tg{flex:none;font-size:12.5px;padding:4px 10px;min-height:32px}#floors{flex-wrap:nowrap;overflow-x:auto;right:8px;scrollbar-width:none}.ftab{flex:none;font-size:12.5px;padding:5px 11px;min-height:34px}#hint{font-size:12.5px;padding:7px 12px}}
@@ -127,6 +132,7 @@ main{grid-area:main;position:relative;overflow:hidden;background:#fbfaf7}
     <label class="tg"><input type="checkbox" id="oGhost" checked><span data-t="ghost"></span></label>
   </div>
   <div id="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zFit" aria-label="Fit">⤢</button></div>
+  <div id="qbar" role="toolbar"></div>
   <button id="sideBtn" data-t="props"></button>
   <div id="hint"></div>
 </main>
@@ -269,7 +275,7 @@ start:'Başla',cancel:'Vazgeç',std:'Standart ölçü',dimsNote:(w,h)=>'Dış ö
 sumFloors:'Zemin kaplaması',sumWalls:'Duvarlar',sumOpen:'Kapı ve pencereler',sumItems:'Eşyalar',sumRooms:'Odalar',total:'Toplam alan',allFloors:'Tüm katlar',thisFloor:'Bu kat',
 extra:'%10 fireyle',wallFace:'duvar yüzü',copyList:'Listeyi kopyala',copied:'Panoya kopyalandı',noRooms:'Bu katta henüz oda yok. Soldan Oda aracını seçip sürükleyerek çiz.',
 saved:'Dosya kaydedildi',declined:'İndirme iptal edildi',noDl:'İndirme bu görünümde kullanılamıyor. Claude içinde aç.',opened:'Proje açıldı',bad:'Dosya okunamadı',
-pcs:'adet',saveT:'Projeyi dosya olarak kaydet',langL:'Dil',unitL:'Birim',share:'Paylaş',shTitle:'Ne paylaşmak istiyorsun?',shImg:'Resim (PNG)',shImgD:'Herkes açabilir, WhatsApp ve sosyal medya için en kolayı',shPdf:'PDF',shPdfD:'Yazdırmaya hazır, ölçekli sayfalar',shProj:'Proje dosyası',shProjD:'Karşı taraf Floorbie ile açıp çizime devam edebilir',shText:'Floorbie ile çizdiğim plan',noShare:'Bu tarayıcı paylaşmayı desteklemiyor, dosya indirildi. Oradan gönderebilirsin.',makeShare:'PDF oluştur ve paylaş',print:'PDF / Yazdır',pTitle:'Çıktı al',paper:'Kağıt',orient:'Yön',auto:'Otomatik',portrait:'Dikey',landscape:'Yatay',scale:'Ölçek',fitPage:'Sayfaya sığdır',floorsSel:'Katlar',allF:'Tüm katlar',thisF:'Sadece bu kat',withList:'Malzeme listesini ekle',make:'PDF oluştur',making:'Hazırlanıyor…',pNote:'Seçilen ölçek sayfaya sığmazsa o kat sayfaya sığdırılır ve yaklaşık ölçeği yazılır.',fitted:'sayfaya sığdırıldı',dateL:'Tarih',pageL:'Sayfa',matList:'Malzeme listesi',ortho:'Düz duvar',units:'Birim',addPick:'Plana ekle',pickHint:'Bir eşyaya dokun, ölçüsünü yaz, sonra Plana ekle düğmesine bas.',imperialHint:'ft veya 10\' 6" gibi',m:'m',sel_room:'Oda',sel_wall:'Duvar',sel_open:'Açıklık',sel_item:'Eşya',sel_label:'Yazı',newText:'Not',
+pcs:'adet',wallJoined:'Duvar karşıdaki duvara uzatıldı, kapı yerine oturdu',turn:'Çevir',settings:'Ayarlar',turnHint:'Her basışta kapı başka yöne döner',saveT:'Projeyi dosya olarak kaydet',langL:'Dil',unitL:'Birim',share:'Paylaş',shTitle:'Ne paylaşmak istiyorsun?',shImg:'Resim (PNG)',shImgD:'Herkes açabilir, WhatsApp ve sosyal medya için en kolayı',shPdf:'PDF',shPdfD:'Yazdırmaya hazır, ölçekli sayfalar',shProj:'Proje dosyası',shProjD:'Karşı taraf Floorbie ile açıp çizime devam edebilir',shText:'Floorbie ile çizdiğim plan',noShare:'Bu tarayıcı paylaşmayı desteklemiyor, dosya indirildi. Oradan gönderebilirsin.',makeShare:'PDF oluştur ve paylaş',print:'PDF / Yazdır',pTitle:'Çıktı al',paper:'Kağıt',orient:'Yön',auto:'Otomatik',portrait:'Dikey',landscape:'Yatay',scale:'Ölçek',fitPage:'Sayfaya sığdır',floorsSel:'Katlar',allF:'Tüm katlar',thisF:'Sadece bu kat',withList:'Malzeme listesini ekle',make:'PDF oluştur',making:'Hazırlanıyor…',pNote:'Seçilen ölçek sayfaya sığmazsa o kat sayfaya sığdırılır ve yaklaşık ölçeği yazılır.',fitted:'sayfaya sığdırıldı',dateL:'Tarih',pageL:'Sayfa',matList:'Malzeme listesi',ortho:'Düz duvar',units:'Birim',addPick:'Plana ekle',pickHint:'Bir eşyaya dokun, ölçüsünü yaz, sonra Plana ekle düğmesine bas.',imperialHint:'ft veya 10\' 6" gibi',m:'m',sel_room:'Oda',sel_wall:'Duvar',sel_open:'Açıklık',sel_item:'Eşya',sel_label:'Yazı',newText:'Not',
 projHelp:'Bir şey seçince ayarları burada görünür. Odayı seçip alanını yazarak büyüklüğünü değiştirebilirsin.',over:'hedefi aştın',left:'kaldı',
 roomsuggest:['Salon','Yatak odası','Mutfak','Banyo','WC','Çocuk odası','Antre','Koridor','Balkon','Çalışma odası','Kiler','Teras','Garaj','Depo','Genel alan'],
 cats:{bed:'Yatak odası',liv:'Salon',kit:'Mutfak',bath:'Banyo',oth:'Diğer'},
@@ -294,7 +300,7 @@ start:'Start',cancel:'Cancel',std:'Standard size',dimsNote:(w,h)=>'Outer size ab
 sumFloors:'Floor finishes',sumWalls:'Walls',sumOpen:'Doors and windows',sumItems:'Furniture',sumRooms:'Rooms',total:'Total area',allFloors:'All floors',thisFloor:'This floor',
 extra:'with 10% waste',wallFace:'wall face',copyList:'Copy list',copied:'Copied to clipboard',noRooms:'No rooms on this floor yet. Pick the Room tool on the left and drag to draw one.',
 saved:'File saved',declined:'Download cancelled',noDl:'Downloads are not available in this view. Open it inside Claude.',opened:'Project opened',bad:'Could not read the file',
-pcs:'pcs',saveT:'Save the project as a file',langL:'Language',unitL:'Units',share:'Share',shTitle:'What do you want to share?',shImg:'Image (PNG)',shImgD:'Anyone can open it; easiest for WhatsApp and social media',shPdf:'PDF',shPdfD:'Ready to print, pages to scale',shProj:'Project file',shProjD:'The other person can open it in Floorbie and keep drawing',shText:'A plan I drew with Floorbie',noShare:'This browser cannot share, so the file was downloaded. You can send it from there.',makeShare:'Make PDF and share',print:'PDF / Print',pTitle:'Print',paper:'Paper',orient:'Orientation',auto:'Automatic',portrait:'Portrait',landscape:'Landscape',scale:'Scale',fitPage:'Fit to page',floorsSel:'Floors',allF:'All floors',thisF:'This floor only',withList:'Add the material list',make:'Make PDF',making:'Preparing…',pNote:'If a floor does not fit at the chosen scale, it is fitted to the page and its approximate scale is written.',fitted:'fitted to page',dateL:'Date',pageL:'Page',matList:'Material list',ortho:'Straight walls',units:'Units',addPick:'Add to plan',pickHint:'Tap a piece, type its size, then press Add to plan.',imperialHint:'feet, or like 10\' 6"',m:'m',sel_room:'Room',sel_wall:'Wall',sel_open:'Opening',sel_item:'Furniture',sel_label:'Text',newText:'Note',
+pcs:'pcs',wallJoined:'The wall was extended to meet the next wall so the door fits',turn:'Turn',settings:'Settings',turnHint:'Each tap turns the door another way',saveT:'Save the project as a file',langL:'Language',unitL:'Units',share:'Share',shTitle:'What do you want to share?',shImg:'Image (PNG)',shImgD:'Anyone can open it; easiest for WhatsApp and social media',shPdf:'PDF',shPdfD:'Ready to print, pages to scale',shProj:'Project file',shProjD:'The other person can open it in Floorbie and keep drawing',shText:'A plan I drew with Floorbie',noShare:'This browser cannot share, so the file was downloaded. You can send it from there.',makeShare:'Make PDF and share',print:'PDF / Print',pTitle:'Print',paper:'Paper',orient:'Orientation',auto:'Automatic',portrait:'Portrait',landscape:'Landscape',scale:'Scale',fitPage:'Fit to page',floorsSel:'Floors',allF:'All floors',thisF:'This floor only',withList:'Add the material list',make:'Make PDF',making:'Preparing…',pNote:'If a floor does not fit at the chosen scale, it is fitted to the page and its approximate scale is written.',fitted:'fitted to page',dateL:'Date',pageL:'Page',matList:'Material list',ortho:'Straight walls',units:'Units',addPick:'Add to plan',pickHint:'Tap a piece, type its size, then press Add to plan.',imperialHint:'feet, or like 10\' 6"',m:'m',sel_room:'Room',sel_wall:'Wall',sel_open:'Opening',sel_item:'Furniture',sel_label:'Text',newText:'Note',
 projHelp:'Select something to see its settings here. Select a room and type its area to resize it.',over:'over target',left:'to go',
 roomsuggest:['Living room','Bedroom','Kitchen','Bathroom','WC','Kids room','Entrance','Hallway','Balcony','Office','Pantry','Terrace','Garage','Storage','Main area'],
 cats:{bed:'Bedroom',liv:'Living',kit:'Kitchen',bath:'Bathroom',oth:'Other'},
@@ -401,17 +407,27 @@ const gs=v=>rd(Math.round(v/G())*G(),4);
 function axisCands(ex){const xs=[],ys=[],f=F();for(const w of f.walls){if(ex&&ex.has(w.id))continue;xs.push(w.x1,w.x2);ys.push(w.y1,w.y2)}for(const r of f.rooms){if(ex&&ex.has(r.id))continue;xs.push(r.x,r.x+r.w);ys.push(r.y,r.y+r.h)}return{xs,ys}}
 function snapV(v,c){if(!ui.snap)return null;const rad=10/view.s;let b=null,bd=rad;for(const x of c){const d=Math.abs(x-v);if(d<bd){bd=d;b=x}}return b}
 function snapPoint(p,ex){const c=axisCands(ex);const x=snapV(p.x,c.xs),y=snapV(p.y,c.ys);return{x:x??gs(p.x),y:y??gs(p.y)}}
+function lineHit(a,d,w){const ex=w.x2-w.x1,ey=w.y2-w.y1,den=d.x*ey-d.y*ex;if(Math.abs(den)<1e-9)return null;
+  const s=((w.x1-a.x)*ey-(w.y1-a.y)*ex)/den,u=((w.x1-a.x)*d.y-(w.y1-a.y)*d.x)/den;return{s,u,x:a.x+d.x*s,y:a.y+d.y*s}}
+function bodySnap(a,q,ex){const dx=q.x-a.x,dy=q.y-a.y,L=Math.hypot(dx,dy);if(L<.05)return q;const d={x:dx/L,y:dy/L},r=26/view.s;let best=null;
+  for(const w of F().walls){if(ex&&ex.has(w.id))continue;if(wl(w)<.05)continue;const h=lineHit(a,d,w);if(!h||h.u<-.001||h.u>1.001||h.s<.05)continue;
+    const gap=Math.abs(h.s-L);if(gap<r&&(!best||gap<best.g))best={g:gap,x:h.x,y:h.y}}
+  return best?{x:rd(best.x,4),y:rd(best.y,4)}:q}
+function isFreeEnd(w,E){for(const o of F().walls){if(o===w)continue;if(Math.hypot(o.x1-E.x,o.y1-E.y)<.03||Math.hypot(o.x2-E.x,o.y2-E.y)<.03)return false;const pr=projWall(o,E);if(pr.d<o.k/2+.03)return false}return true}
+function rayHit(E,d,self,max){let best=null;for(const o of F().walls){if(o.id===self)continue;const h=lineHit(E,d,o);if(!h||h.u<-.001||h.u>1.001||h.s<=.02||h.s>max)continue;if(!best||h.s<best.s)best=h}return best}
 function snapWallEnd(a,p,ex){
   let q=snapPoint(p,ex);const dx=p.x-a.x,dy=p.y-a.y;if(Math.hypot(dx,dy)<1e-6)return q;
-  if(ui.ortho)return Math.abs(dx)>=Math.abs(dy)?{x:q.x,y:a.y}:{x:a.x,y:q.y};
+  if(ui.ortho)return ui.snap?bodySnap(a,Math.abs(dx)>=Math.abs(dy)?{x:q.x,y:a.y}:{x:a.x,y:q.y},ex):(Math.abs(dx)>=Math.abs(dy)?{x:q.x,y:a.y}:{x:a.x,y:q.y});
   const ang=Math.atan2(dy,dx),st=Math.PI/4,ra=Math.round(ang/st)*st;
   if(Math.abs(ang-ra)<.14){const ux=Math.cos(ra),uy=Math.sin(ra);
     if(Math.abs(uy)<1e-6)q={x:q.x,y:a.y};else if(Math.abs(ux)<1e-6)q={x:a.x,y:q.y};
     else{const l=gs(dx*ux+dy*uy);q={x:rd(a.x+ux*l,4),y:rd(a.y+uy*l,4)}}}
-  return q}
+  return ui.snap?bodySnap(a,q,ex):q}
 function projWall(w,p){const L=wl(w)||1e-9,ux=(w.x2-w.x1)/L,uy=(w.y2-w.y1)/L;let tt=((p.x-w.x1)*ux+(p.y-w.y1)*uy)/L;tt=Math.max(0,Math.min(1,tt));const cx=w.x1+ux*tt*L,cy=w.y1+uy*tt*L;return{t:tt,d:Math.hypot(p.x-cx,p.y-cy)}}
 function nearestWall(p,maxD){let b=null;for(const w of F().walls){const r=projWall(w,p);if(r.d<maxD&&(!b||r.d<b.d))b={w,...r}}return b}
-function clampOpening(o){const w=wallById(o.wall);if(!w)return;const L=wl(w);if(L<.05)return;if(o.w>L)o.w=rd(L,2);const h=o.w/2/L;o.t=Math.max(h,Math.min(1-h,o.t))}
+function endMargin(w,E){let m=0;for(const o of F().walls){if(o===w)continue;const pr=projWall(o,E);if(pr.d<o.k/2+.03)m=Math.max(m,o.k/2+.04)}return m}
+function clampOpening(o){const w=wallById(o.wall);if(!w)return;const L=wl(w);if(L<.05)return;const ma=endMargin(w,{x:w.x1,y:w.y1}),mb=endMargin(w,{x:w.x2,y:w.y2}),room=L-ma-mb;
+  if(o.w>room)o.w=rd(Math.max(.3,room),2);const lo=(ma+o.w/2)/L,hi=1-(mb+o.w/2)/L;o.t=lo<=hi?Math.max(lo,Math.min(hi,o.t)):.5}
 function roomEdges(r){return[[r.x,r.y,r.x+r.w,r.y],[r.x+r.w,r.y,r.x+r.w,r.y+r.h],[r.x+r.w,r.y+r.h,r.x,r.y+r.h],[r.x,r.y+r.h,r.x,r.y]]}
 function edgeCovered(e,ex){const E=.003,[x1,y1,x2,y2]=e;for(const w of F().walls){if(ex&&ex.has(w.id))continue;
   if(Math.abs(y1-y2)<E&&Math.abs(w.y1-w.y2)<E&&Math.abs(w.y1-y1)<.02){const a=Math.min(x1,x2),b=Math.max(x1,x2),c=Math.min(w.x1,w.x2),d=Math.max(w.x1,w.x2);if(c<=a+E&&d>=b-E)return true}
@@ -599,7 +615,12 @@ function updateHeader(){
 }
 function applyLang(){document.documentElement.lang=lang;$$('[data-tt]').forEach(e=>{e.title=t(e.dataset.tt);e.setAttribute('aria-label',t(e.dataset.tt))});$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t))}
 function urState(){$('#hUndo').disabled=!hist.length;$('#hRedo').disabled=!redoS.length}
-function commit(){render();renderPanel();buildTools();buildFloors();updateHeader();urState();save()}
+function renderQbar(){const q=$('#qbar'),s=ui.sel&&find(ui.sel);if(!s){q.classList.remove('on');return}let h='';
+  if(s.k==='openings'&&s.o.tip==='kapi')h+=`<button class="pri" data-q="turn" title="${esc(t('turnHint'))}">↻ ${t('turn')}</button>`;
+  if(s.k==='items')h+=`<button class="pri" data-q="rot">↻ ${t('rotate')}</button><button data-q="dup">${t('dup')}</button>`;
+  h+=`<button data-q="set">${t('settings')}</button><button class="dan" data-q="del">${t('del')}</button>`;q.innerHTML=h;q.classList.add('on')}
+function turnDoor(o){const st=[[1,0],[1,1],[-1,1],[-1,0]];let i=st.findIndex(([a,b])=>a===(o.side||1)&&b===(o.hinge?1:0));[o.side,o.hinge]=st[(i+1)%4]}
+function commit(){render();renderPanel();renderQbar();buildTools();buildFloors();updateHeader();urState();save()}
 
 /* ---------- side panel ---------- */
 const opt=(obj,cur)=>Object.entries(obj).map(([k,v])=>`<option value="${k}"${k===cur?' selected':''}>${esc(nm(v))}</option>`).join('');
@@ -620,7 +641,7 @@ function renderPanel(){
   if(s.k==='walls')h=`<h3>${t('sel_wall')}</h3>`+fld(`<i class="sw" style="background:${(WALLS[o.mat]||WALLS.tugla).c}"></i>${t('wallMat')}`,`<select data-f="w.mat">${opt(WALLS,o.mat)}</select>`)+
     `<div class="row2">${fld(SU('thick'),inp('w.k',smallVal(o.k),'inputmode="decimal"'))}${fld(LU('wlen'),ninp('w.len',wl(o)))}</div>`;
   if(s.k==='openings'){h=`<h3>${t('sel_open')}</h3>`+fld(t('kind'),`<select data-f="o.tip"><option value="kapi"${o.tip==='kapi'?' selected':''}>${t('doorK')}</option><option value="pencere"${o.tip==='pencere'?' selected':''}>${t('winK')}</option><option value="gecis"${o.tip==='gecis'?' selected':''}>${t('gapK')}</option></select>`)+
-    fld(SU('owidth'),inp('o.w',smallVal(o.w),'inputmode="decimal"'));if(o.tip==='kapi')h+=`<div class="bset"><button class="btn" data-act="flipSide">${t('flipSide')}</button><button class="btn" data-act="flipHinge">${t('flipHinge')}</button></div>`}
+    fld(SU('owidth'),inp('o.w',smallVal(o.w),'inputmode="decimal"'));if(o.tip==='kapi')h+=`<div class="bset"><button class="btn pri" data-act="turn">↻ ${t('turn')}</button><button class="btn" data-act="flipSide">${t('flipSide')}</button><button class="btn" data-act="flipHinge">${t('flipHinge')}</button></div>`}
   if(s.k==='items')h=`<h3>${esc(nm(ITEMS[o.type]))}</h3><div class="row2">${fld(LU('width'),ninp('i.w',o.w))}${fld(LU('depth'),ninp('i.h',o.h))}</div><div class="bset"><button class="btn" data-act="rot">↻ ${t('rotate')}</button><button class="btn" data-act="dup">${t('dup')}</button></div>`;
   if(s.k==='labels')h=`<h3>${t('sel_label')}</h3>`+fld(t('text'),inp('l.text',o.text,'maxlength="80"'))+fld(t('size'),`<select data-f="l.size">${[[.2,'small'],[.32,'medium'],[.5,'large']].map(([v,k])=>`<option value="${v}"${Math.abs(o.size-v)<.01?' selected':''}>${t(k)}</option>`).join('')}</select>`);
   h+=`<div class="bset" style="margin-top:16px"><button class="btn danger" data-act="del">${t('del')}</button></div>`;
@@ -721,10 +742,10 @@ svg.addEventListener('pointerdown',e=>{
     if(hEl&&ui.sel){const s=find(ui.sel);const h=hEl.dataset.h;
       if(s.k==='rooms'){const o=s.o,c=[[o.x,o.y],[o.x+o.w,o.y],[o.x+o.w,o.y+o.h],[o.x,o.y+o.h]][(+h+2)%4];act={k:'rs',o,fixed:{x:c[0],y:c[1]},moved:false};return}
       if(s.k==='walls'){const o=s.o,P=h==='a'?[o.x1,o.y1]:[o.x2,o.y2];const linked=[];for(const w of F().walls){if(w===o)continue;if(Math.hypot(w.x1-P[0],w.y1-P[1])<.002)linked.push([w,'a']);if(Math.hypot(w.x2-P[0],w.y2-P[1])<.002)linked.push([w,'b'])}act={k:'we',o,end:h,linked,moved:false};return}}
-    if(el){const s=find(el.dataset.id);if(s){select(s.o.id);act={k:'move',o:s.o,kind:s.k,start:p,orig:JSON.parse(JSON.stringify(s.o)),moved:false};render();renderPanel();buildTools();return}}
-    if(ui.sel){select(null);renderPanel();buildTools()}
+    if(el){const s=find(el.dataset.id);if(s){select(s.o.id);act={k:'move',o:s.o,kind:s.k,start:p,orig:JSON.parse(JSON.stringify(s.o)),moved:false};render();renderPanel();renderQbar();buildTools();return}}
+    if(ui.sel){select(null);renderPanel();renderQbar();buildTools()}
     act={k:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};render();return}
-  if(tool!=='select'&&el){const s=find(el.dataset.id);if(s&&(s.k==='openings'||s.k==='items'||s.k==='labels')){select(s.o.id);act={k:'move',o:s.o,kind:s.k,start:p,orig:JSON.parse(JSON.stringify(s.o)),moved:false};render();renderPanel();buildTools();return}}
+  if(tool!=='select'&&el){const s=find(el.dataset.id);if(s&&(s.k==='openings'||s.k==='items'||s.k==='labels')){select(s.o.id);act={k:'move',o:s.o,kind:s.k,start:p,orig:JSON.parse(JSON.stringify(s.o)),moved:false};render();renderPanel();renderQbar();buildTools();return}}
   const ht=el&&find(el.dataset.id);
   if(tool==='wall'){const a=snapPoint(p);act={k:'dw',a,b:a}}
   else if(tool==='room'){const a=snapPoint(p);act={k:'dr',a,b:a}}
@@ -737,7 +758,14 @@ function armHold(s,e,p){const a=act;a.hold={x:e.clientX,y:e.clientY,tm:setTimeou
 function placeAt(tool,p){
   if(tool==='text'){pushHist();const o={id:uid(),x:rd(p.x),y:rd(p.y),text:t('newText'),size:.32};F().labels.push(o);select(o.id);ui.tool='select';commit();setTimeout(()=>{const i=$('[data-f="l.text"]');if(i){i.focus();i.select()}},30);return}
   const nw=nearestWall(p,Math.max(.5,20/view.s));if(!nw){toast(t('needWall'));return}
-  pushHist();const tip=tool==='door'?'kapi':tool==='window'?'pencere':'gecis';const o={id:uid(),wall:nw.w.id,t:nw.t,w:tip==='pencere'?1.2:.9,tip,side:1,hinge:0};clampOpening(o);F().openings.push(o);select(o.id);commit()}
+  pushHist();const tip=tool==='door'?'kapi':tool==='window'?'pencere':'gecis',ow=tip==='pencere'?1.2:.9,w=nw.w,L=wl(w),ux=(w.x2-w.x1)/L,uy=(w.y2-w.y1)/L;
+  const raw=(p.x-w.x1)*ux+(p.y-w.y1)*uy;let ext=false;
+  for(const end of['b','a']){const nearEnd=end==='b'?raw>L-ow/2:raw<ow/2;if(!nearEnd)continue;
+    const E=end==='b'?{x:w.x2,y:w.y2}:{x:w.x1,y:w.y1},d=end==='b'?{x:ux,y:uy}:{x:-ux,y:-uy};if(!isFreeEnd(w,E))continue;
+    const h=rayHit(E,d,w.id,3);if(!h)continue;unlink(w.id);
+    if(end==='b'){w.x2=rd(h.x,4);w.y2=rd(h.y,4)}else{const add=h.s;w.x1=rd(h.x,4);w.y1=rd(h.y,4);F().openings.filter(q=>q.wall===w.id).forEach(q=>{q.t=(q.t*L+add)/(L+add)})}
+    ext=true;break}
+  const pr=projWall(w,p);const o={id:uid(),wall:w.id,t:pr.t,w:ow,tip,side:1,hinge:0};clampOpening(o);F().openings.push(o);select(o.id);commit();if(ext)toast(t('wallJoined'))}
 svg.addEventListener('pointermove',e=>{
   if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&pts.size>=2){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2,r=svg.getBoundingClientRect();
@@ -789,7 +817,7 @@ addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return}
   if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();delSel();return}
   if(e.key==='Escape'){cancelAct();select(null);ui.tool='select';commit();return}
-  if(e.key.toLowerCase()==='r'){const s=ui.sel&&find(ui.sel);if(s&&s.k==='items'){pushHist();s.o.rot=((s.o.rot||0)+90)%360;commit()}}
+  if(e.key.toLowerCase()==='r'){const s=ui.sel&&find(ui.sel);if(s&&s.k==='items'){pushHist();s.o.rot=((s.o.rot||0)+90)%360;commit()}else if(s&&s.k==='openings'&&s.o.tip==='kapi'){pushHist();turnDoor(s.o);commit()}}
 });
 addEventListener('keyup',e=>{if(e.code==='Space')spaceDown=false});
 addEventListener('resize',()=>render());
@@ -806,6 +834,7 @@ $('#panel').addEventListener('click',async e=>{
   if(a==='del')return delSel();
   if(a==='rot'&&s){pushHist();s.o.rot=((s.o.rot||0)+90)%360;commit()}
   if(a==='dup'&&s){pushHist();const o={...s.o,id:uid(),x:rd(s.o.x+.3),y:rd(s.o.y+.3)};F().items.push(o);select(o.id);commit()}
+  if(a==='turn'&&s){pushHist();turnDoor(s.o);commit()}
   if(a==='flipSide'&&s){pushHist();s.o.side=-(s.o.side||1);commit()}
   if(a==='flipHinge'&&s){pushHist();s.o.hinge=s.o.hinge?0:1;commit()}
   if(a==='copyNb')copyNb();
@@ -822,6 +851,12 @@ $('#oWalls').addEventListener('change',e=>{ui.roomWalls=e.target.checked});
 $('#oGhost').addEventListener('change',e=>{ui.ghost=e.target.checked;render()});
 $('#hUndo').onclick=undo;$('#hRedo').onclick=redo;
 $('#zIn').onclick=()=>zoomBy(1.25);$('#zOut').onclick=()=>zoomBy(.8);$('#zFit').onclick=fit;
+$('#qbar').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const s=ui.sel&&find(ui.sel);if(!s)return;const q=b.dataset.q;
+  if(q==='turn'){pushHist();turnDoor(s.o);commit()}
+  else if(q==='rot'){pushHist();s.o.rot=((s.o.rot||0)+90)%360;commit()}
+  else if(q==='dup'){pushHist();const o={...s.o,id:uid(),x:rd(s.o.x+.3),y:rd(s.o.y+.3)};F().items.push(o);select(o.id);commit()}
+  else if(q==='del')delSel();
+  else if(q==='set'){ui.tab='props';renderPanel();openSide(true)}});
 $('#sideBtn').onclick=()=>openSide(!$('#side').classList.contains('open'));
 $('#selUnit').onchange=e=>{units=e.target.value;try{localStorage.setItem('ep.units',units)}catch(_){}buildWizTypes();commit()};
 $('#bLang').onclick=()=>{lang=lang==='tr'?'en':'tr';try{localStorage.setItem('ep.lang',lang)}catch(e){}applyLang();buildWizTypes();commit()};

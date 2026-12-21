@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>Floorbie</title>
 <meta name="claude:search" content="Floorbie is a simple floor plan maker in Turkish and English for houses, caravans, shipping container homes and tiny houses. You drag to draw rooms and walls, tap walls to add doors and windows, place furniture, pick floor and wall materials, and design each storey and basement separately. It shows square metres against a target and builds a material list, like a beginner-friendly AutoCAD or home design tool.">
 <link href="fonts/fonts.css" rel="stylesheet">
@@ -90,7 +91,8 @@ header{grid-area:top;display:flex;align-items:center;gap:10px;padding:calc(8px +
 <nav id="tools"></nav>
 
 <style>
-main{grid-area:main;position:relative;overflow:hidden;background:#fbfaf7}
+main{grid-area:main;position:relative;overflow:hidden;background:light-dark(#fdfbf8,#1c1b19)}
+:root[data-theme=light] main{background:#fdfbf8}:root[data-theme=dark] main{background:#1c1b19}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 #cv.t-select{cursor:default}#cv.t-select [data-id]{cursor:move}#cv .hdl{cursor:crosshair}
 #cv:not(.t-select){cursor:crosshair}
@@ -210,6 +212,8 @@ table.ls td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:
 .lbox{text-align:center;max-width:420px}.lmark{display:flex;justify-content:center;margin:6px 0 10px}.lmark i{width:64px;height:64px;background:var(--ac);clip-path:polygon(0 45%,50% 0,100% 45%,100% 100%,0 100%)}
 .lbtns{display:grid;gap:10px;margin-top:16px}.lbtns .btn{justify-content:center;min-height:56px;font-size:18px;font-weight:700;letter-spacing:.04em}
 .glist{padding-left:22px;margin:12px 0 18px}.glist li{margin:0 0 10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ftab:not(.on),:root:not([data-theme=light]) .tg,:root:not([data-theme=light]) #zoom button{background:#2a2825;color:#efece6;border-color:#3a3732}}
+:root[data-theme=dark] .ftab:not(.on),:root[data-theme=dark] .tg,:root[data-theme=dark] #zoom button{background:#2a2825;color:#efece6;border-color:#3a3732}
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#151412;color:#fff;padding:10px 16px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 </style>
@@ -471,7 +475,13 @@ function startProject(d){clearTimeout(saveT);if(doc&&curId){if(isEmpty(doc)){lsS
 function openProject(id){const d=convertDoc(lsGet('ep.p.'+id,null),lang);if(!d||!d.floors)return;clearTimeout(saveT);if(doc&&curId)writeNow();curId=id;doc=d;doc.cur=doc.floors.some(x=>x.id===doc.cur)?doc.cur:doc.floors[0].id;hist.length=0;redoS.length=0;ui.sel=null;lsSet('ep.cur',id);commit();fit()}
 
 /* ---------- geometry & snapping ---------- */
-const GRID_M=[{st:.01,ev:10,c:'#f4e9e1'},{st:.1,ev:10,c:'#e9d2c2'},{st:1,ev:0,c:'#d6a789',w:1.4}],GRID_I=[{st:IN,ev:6,c:'#f4e9e1'},{st:IN*6,ev:2,c:'#eedccf'},{st:FT,ev:10,c:'#e3c4b0'},{st:FT*10,ev:0,c:'#d6a789',w:1.4}];
+const PALS={light:{paper:'#fdfbf8',g:['#f3ebe4','#ebddd2','#e2cbbb','#d4ad95'],rul:'#ffffff',rulInk:'#151412',tick:'#8a847b',line:'#e3ded6',halo:'#fdfbf8'},
+  dark:{paper:'#1c1b19',g:['#242320','#2b2926','#36332f','#4a4540'],rul:'#232220',rulInk:'#e9e5de',tick:'#8f8a82',line:'#34312d',halo:'#1c1b19'}};
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+const PAL=()=>PALS[isDark()?'dark':'light'];
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render())}catch(e){}
+try{new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+const GRID_M=[{st:.01,ev:10,k:0},{st:.1,ev:10,k:1},{st:1,ev:5,k:2},{st:5,ev:0,k:3}],GRID_I=[{st:IN,ev:6,k:0},{st:IN*6,ev:2,k:1},{st:FT,ev:10,k:2},{st:FT*10,ev:0,k:3}];
 const levels=()=>imp()?GRID_I:GRID_M;
 const G=()=>{if(!ui.snap)return .001;const l=levels().find(x=>x.st*view.s>=5);return l?l.st:levels().at(-1).st};
 const gs=v=>rd(Math.round(v/G())*G(),4);
@@ -553,7 +563,7 @@ function floorSVG(f,o){
   let h='';
   const rooms=[...f.rooms].sort((a,b)=>b.w*b.h-a.w*a.h);
   for(const r of rooms){const m=FLOORS[r.z]||FLOORS.seramik;h+=`<g data-id="${r.id}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${m.c}"/>${m.p?`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="url(#p_${m.p})"/>`:''}</g>`}
-  if(o.grid)h+=`<g opacity=".45" style="pointer-events:none">${o.grid}</g>`;
+  if(o.grid)h+=`<g opacity="${isDark()?.12:.3}" style="pointer-events:none">${o.grid}</g>`;
   for(const it of f.items)h+=`<g data-id="${it.id}" transform="translate(${rd(it.x)} ${rd(it.y)}) rotate(${it.rot||0})">${itemShape(it,o)}</g>`;
   // walls
   let outl='',fill='',hit='';
@@ -568,10 +578,10 @@ function floorSVG(f,o){
   // room labels
   const spot=labelSpots(f.rooms);
   for(const r of rooms){const sp=spot[r.id];if(!sp)continue;const cx=sp.x,cy=sp.y,fs=Math.min(o.fs,r.w/6,r.h/3.2,sp.w/6,sp.h/3.2);if(fs<o.fs*.35)continue;
-    h+=`<g style="pointer-events:none" text-anchor="middle" fill="#151412" stroke="#fbfaf7" stroke-width="${rd(fs*.22,4)}" paint-order="stroke"><text x="${rd(cx)}" y="${rd(cy-fs*.25)}" font-size="${rd(fs*1.05,4)}" font-weight="700">${esc(r.ad)}</text><text x="${rd(cx)}" y="${rd(cy+fs*1)}" font-size="${rd(fs*.92,4)}">${A(r.w*r.h)}</text>${o.dims?`<text x="${rd(cx)}" y="${rd(cy+fs*2)}" font-size="${rd(fs*.72,4)}" fill="#6b665e">${L(r.w)} × ${L(r.h)}</text>`:''}</g>`}
+    h+=`<g style="pointer-events:none" text-anchor="middle" fill="#151412"${o.halo?'':` stroke="#fbfaf7" stroke-width="${rd(fs*.22,4)}" paint-order="stroke"`}><text x="${rd(cx)}" y="${rd(cy-fs*.25)}" font-size="${rd(fs*1.05,4)}" font-weight="700">${esc(r.ad)}</text><text x="${rd(cx)}" y="${rd(cy+fs*1)}" font-size="${rd(fs*.92,4)}">${A(r.w*r.h)}</text>${o.dims?`<text x="${rd(cx)}" y="${rd(cy+fs*2)}" font-size="${rd(fs*.72,4)}" fill="#6b665e">${L(r.w)} × ${L(r.h)}</text>`:''}</g>`}
   if(o.dims)for(const w of f.walls){const g=wallGeo(w);if(!g||g.L<.3)continue;let a=Math.atan2(g.uy,g.ux)*180/Math.PI;if(a>90.01||a<=-90)a+=180;const off=-(g.h+o.fs*.75);const p=[w.x1+g.ux*g.L/2+g.nx*off,w.y1+g.uy*g.L/2+g.ny*off];
-    h+=`<text x="${rd(p[0])}" y="${rd(p[1])}" transform="rotate(${rd(a,2)} ${rd(p[0])} ${rd(p[1])})" font-size="${rd(o.fs*.78,4)}" text-anchor="middle" dominant-baseline="middle" fill="#c8371e" stroke="#fbfaf7" stroke-width="${rd(o.fs*.2,4)}" paint-order="stroke" style="pointer-events:none">${L(g.L)}</text>`}
-  for(const l of f.labels)h+=`<text data-id="${l.id}" x="${l.x}" y="${l.y}" font-size="${l.size}" font-weight="600" fill="#151412" stroke="#fbfaf7" stroke-width="${rd(l.size*.18,4)}" paint-order="stroke">${esc(l.text)}</text>`;
+    h+=`<text x="${rd(p[0])}" y="${rd(p[1])}" transform="rotate(${rd(a,2)} ${rd(p[0])} ${rd(p[1])})" font-size="${rd(o.fs*.78,4)}" text-anchor="middle" dominant-baseline="middle" fill="#c8371e"${o.halo?'':` stroke="#fbfaf7" stroke-width="${rd(o.fs*.2,4)}" paint-order="stroke"`} style="pointer-events:none">${L(g.L)}</text>`}
+  for(const l of f.labels)h+=`<text data-id="${l.id}" x="${l.x}" y="${l.y}" font-size="${l.size}" font-weight="600" fill="${o.halo?(isDark()?'#efece6':'#151412'):'#151412'}"${o.halo?'':` stroke="#fbfaf7" stroke-width="${rd(l.size*.18,4)}" paint-order="stroke"`}>${esc(l.text)}</text>`;
   return h}
 
 function labelSpots(R){const out={};if(!R.length)return out;
@@ -613,18 +623,18 @@ function render(){
   const fs=Math.max(.13,12.5/view.s);
   const gl=gridSVG(x0,y0,x0+W/view.s,y0+H/view.s,true);let h=gridSVG(x0,y0,x0+W/view.s,y0+H/view.s);
   const nb=ui.ghost&&neighbour(F());if(nb)h+=ghostSVG(nb);
-  h+=floorSVG(F(),{fs,px,interactive:true,dims:ui.dims,grid:gl})+overlaySVG(px)+ui.preview;
+  h+=floorSVG(F(),{fs,px,interactive:true,dims:ui.dims,grid:gl,halo:PAL().halo})+overlaySVG(px)+ui.preview;
   world.innerHTML=h;
   svg.setAttribute('class','t-'+ui.tool);drawRulers();
 }
 
 function gridSVG(x0,y0,x1,y1,linesOnly){let h='';
-  for(const l of levels()){if(l.st*view.s<4.5)continue;let d='';const a=Math.floor(x0/l.st),b=Math.ceil(x1/l.st),c=Math.floor(y0/l.st),e=Math.ceil(y1/l.st);
+  const P=PAL();for(const l of levels()){if(l.st*view.s<(l.k===0?9:7))continue;let d='';const a=Math.floor(x0/l.st),b=Math.ceil(x1/l.st),c=Math.floor(y0/l.st),e=Math.ceil(y1/l.st);
     if(b-a>600||e-c>600)continue;
     for(let i=a;i<=b;i++){if(l.ev&&i%l.ev===0)continue;const x=rd(i*l.st,4);d+=`M${x} ${rd(y0,3)}V${rd(y1,3)}`}
     for(let j=c;j<=e;j++){if(l.ev&&j%l.ev===0)continue;const y=rd(j*l.st,4);d+=`M${rd(x0,3)} ${y}H${rd(x1,3)}`}
-    h+=`<path d="${d}" stroke="${l.c}" stroke-width="${rd((l.w||1)/view.s,5)}" fill="none"/>`}
-  return linesOnly?h:`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#fdfbf8"/>`+h}
+    h+=`<path d="${d}" stroke="${P.g[l.k]}" stroke-width="${rd((l.k>=2?1.2:1)/view.s,5)}" fill="none"/>`}
+  return linesOnly?h:`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${P.paper}"/>`+h}
 function selSpan(){const s=ui.sel&&find(ui.sel);if(!s)return null;const o=s.o;
   if(s.k==='rooms')return{x0:o.x,x1:o.x+o.w,y0:o.y,y1:o.y+o.h};
   if(s.k==='walls')return{x0:Math.min(o.x1,o.x2),x1:Math.max(o.x1,o.x2),y0:Math.min(o.y1,o.y2),y1:Math.max(o.y1,o.y2)};
@@ -636,18 +646,18 @@ function drawRulers(){
   const maj=steps.find(x=>x*s>=60)||steps.at(-1);const lv=levels().filter(l=>l.st*s>=5&&l.st<=maj+1e-9);const mi=lv.length?lv[0].st:maj;
   const isM=(v,m)=>Math.abs(v/m-Math.round(v/m))<1e-6;
   const lab=v=>imp()?Math.round(v/FT)+"'":fmt(v,1);
-  let h=`<rect x="0" y="0" width="${W}" height="${R}" fill="#fff" fill-opacity=".96"/><rect x="0" y="0" width="${R}" height="${H}" fill="#fff" fill-opacity=".96"/><path d="M0 ${R}.5H${W}M${R}.5 0V${H}" stroke="#d9d4cc"/>`;
+  const P=PAL();let h=`<rect x="0" y="0" width="${W}" height="${R}" fill="${P.rul}" fill-opacity=".97"/><rect x="0" y="0" width="${R}" height="${H}" fill="${P.rul}" fill-opacity=".97"/><path d="M0 ${R}.5H${W}M${R}.5 0V${H}" stroke="${P.line}"/>`;
   const sp=ui.span||selSpan();
   if(sp){const a=view.x+sp.x0*s,b=view.x+sp.x1*s,c=view.y+sp.y0*s,d=view.y+sp.y1*s;
     if(b-a>1)h+=`<rect x="${a}" y="0" width="${b-a}" height="${R}" fill="#c8371e" fill-opacity=".16"/><path d="M${a} 0V${R}M${b} 0V${R}" stroke="#c8371e" stroke-width="2"/>`;
     if(d-c>1)h+=`<rect x="0" y="${c}" width="${R}" height="${d-c}" fill="#c8371e" fill-opacity=".16"/><path d="M0 ${c}H${R}M0 ${d}H${R}" stroke="#c8371e" stroke-width="2"/>`}
   let d1='';const x0=-view.x/s,x1=(W-view.x)/s,y0=-view.y/s,y1=(H-view.y)/s;
-  for(let i=Math.floor(x0/mi);i<=Math.ceil(x1/mi);i++){const v=i*mi,X=rd(view.x+v*s,1);if(X<R)continue;const M=isM(v,maj),half=isM(v,maj/2);d1+=`M${X} ${R}V${M?R-14:half?R-8:R-5}`;if(M)h+=`<text x="${X+3}" y="11" font-size="10.5" fill="#151412">${lab(v)}</text>`}
-  for(let j=Math.floor(y0/mi);j<=Math.ceil(y1/mi);j++){const v=j*mi,Y=rd(view.y+v*s,1);if(Y<R)continue;const M=isM(v,maj),half=isM(v,maj/2);d1+=`M${R} ${Y}H${M?R-14:half?R-8:R-5}`;if(M)h+=`<text x="10" y="${Y+3}" font-size="10.5" fill="#151412" transform="rotate(-90 10 ${Y+3})">${lab(v)}</text>`}
-  h+=`<path d="${d1}" stroke="#6b665e" stroke-width="1" fill="none"/>`;
+  for(let i=Math.floor(x0/mi);i<=Math.ceil(x1/mi);i++){const v=i*mi,X=rd(view.x+v*s,1);if(X<R)continue;const M=isM(v,maj),half=isM(v,maj/2);d1+=`M${X} ${R}V${M?R-14:half?R-8:R-5}`;if(M)h+=`<text x="${X+3}" y="11" font-size="10.5" fill="${P.rulInk}">${lab(v)}</text>`}
+  for(let j=Math.floor(y0/mi);j<=Math.ceil(y1/mi);j++){const v=j*mi,Y=rd(view.y+v*s,1);if(Y<R)continue;const M=isM(v,maj),half=isM(v,maj/2);d1+=`M${R} ${Y}H${M?R-14:half?R-8:R-5}`;if(M)h+=`<text x="10" y="${Y+3}" font-size="10.5" fill="${P.rulInk}" transform="rotate(-90 10 ${Y+3})">${lab(v)}</text>`}
+  h+=`<path d="${d1}" stroke="${P.tick}" stroke-width="1" fill="none"/>`;
   if(sp&&ui.span){const a=view.x+sp.x0*s,b=view.x+sp.x1*s,c=view.y+sp.y0*s,d=view.y+sp.y1*s;
-    if(b-a>30)h+=`<text x="${(a+b)/2}" y="17" font-size="12" font-weight="700" text-anchor="middle" fill="#c8371e" stroke="#fff" stroke-width="3" paint-order="stroke">${L(sp.x1-sp.x0)}</text>`;
-    if(d-c>30)h+=`<text x="17" y="${(c+d)/2}" font-size="12" font-weight="700" text-anchor="middle" fill="#c8371e" stroke="#fff" stroke-width="3" paint-order="stroke" transform="rotate(-90 17 ${(c+d)/2})">${L(sp.y1-sp.y0)}</text>`}
+    if(b-a>30)h+=`<text x="${(a+b)/2}" y="17" font-size="12" font-weight="700" text-anchor="middle" fill="#c8371e" stroke="${P.rul}" stroke-width="3" paint-order="stroke">${L(sp.x1-sp.x0)}</text>`;
+    if(d-c>30)h+=`<text x="17" y="${(c+d)/2}" font-size="12" font-weight="700" text-anchor="middle" fill="#c8371e" stroke="${P.rul}" stroke-width="3" paint-order="stroke" transform="rotate(-90 17 ${(c+d)/2})">${L(sp.y1-sp.y0)}</text>`}
   if(ui.cur){const X=view.x+ui.cur.x*s,Y=view.y+ui.cur.y*s;h+=`<path d="M${X} 0V${R}M0 ${Y}H${R}" stroke="#c8371e" stroke-width="1.5"/>`}
   h+=`<rect x="0" y="0" width="${R}" height="${R}" fill="#151412"/><text x="${R/2}" y="${R/2+4}" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">${uL()}</text>`;
   g.innerHTML=h}
@@ -767,7 +777,7 @@ function applyField(f,v){
     case'p.units':units=v;try{localStorage.setItem('ep.units',units)}catch(_){}buildWizTypes();break;
     case'p.type':doc.type=v;break;case'p.tavan':{const x=parseLen(v);if(x>0)doc.tavan=x}break;case'p.ic':doc.icDuvar=v;break;case'p.z':doc.zemin=v;break;
     case'f.name':fl.name=v.trim();break;
-    case'r.ad':o.ad=v;break;case'r.z':o.z=v;break;
+    case'r.ad':o.ad=v;delete o.shell;break;case'r.z':o.z=v;break;
     case'r.w':{const x=parseLen(v);if(x>=.3){o.w=rd(x);syncRoomWalls(o)}}break;case'r.h':{const x=parseLen(v);if(x>=.3){o.h=rd(x);syncRoomWalls(o)}}break;
     case'r.area':{const x=parseArea(v);if(x>.1){o.h=rd(Math.max(.3,x/o.w));syncRoomWalls(o)}}break;
     case'r.mat':o.mat=v;(o.walls||[]).forEach(id=>{const w=id&&wallById(id);if(w){w.mat=v;if(v!=='none')w.k=WALLS[v].k}});break;
@@ -914,7 +924,12 @@ $('#panel').addEventListener('click',async e=>{
   if(a==='copyList'){try{await navigator.clipboard.writeText(listText());toast(t('copied'))}catch(err){toast('—')}}
 });
 $('#pname').addEventListener('change',e=>{pushHist();doc.name=e.target.value.trim()||doc.name;commit()});
-$('#target').addEventListener('change',e=>{const n=parseArea(e.target.value);if(n>0){pushHist();F().target=n}e.target.blur();commit()});
+function shellFor(A){const T=TYPES[doc.type];if(T&&T.fixH)return{w:rd(A/T.h,2),h:T.h};const w=Math.round(Math.sqrt(A*1.4)*20)/20;return{w,h:Math.round(A/w*100)/100}}
+function onlyShell(f){if(f.items.length||f.labels.length||f.openings.length||f.rooms.length!==1||!f.rooms[0].shell)return false;const r=f.rooms[0],own=new Set((r.walls||[]).filter(Boolean));return f.walls.every(w=>own.has(w.id))}
+function applyTarget(f,A){const empty=!f.walls.length&&!f.rooms.length&&!f.items.length&&!f.labels.length;if(!empty&&!onlyShell(f))return false;const sh=shellFor(A);
+  if(empty){const r={id:uid(),x:0,y:0,w:sh.w,h:sh.h,ad:t('general'),z:f.level<0?'beton':doc.zemin,walls:null,shell:true};f.rooms.push(r);makeRoomWalls(r,f.level<0?'betonarme':((TYPES[doc.type]||{}).dis||'tugla'))}
+  else{const r=f.rooms[0];r.w=sh.w;r.h=sh.h;syncRoomWalls(r)}return true}
+$('#target').addEventListener('change',e=>{const n=parseArea(e.target.value);let drew=false;if(n>0){pushHist();F().target=n;drew=applyTarget(F(),n)}e.target.blur();commit();if(drew)fit()});
 $('#oSnap').addEventListener('change',e=>{ui.snap=e.target.checked});
 $('#oOrtho').addEventListener('change',e=>{ui.ortho=e.target.checked});
 $('#oDims').addEventListener('change',e=>{ui.dims=e.target.checked;render()});
@@ -1056,7 +1071,7 @@ $('#wGo').onclick=()=>{
   startProject(null);
   doc={v:2,name:S[lang].types[ui.wType]+(lang==='tr'?' projem':' project'),type:ui.wType,tavan:T.tavan,icDuvar:T.ic,zemin:T.z,cur:'',floors:[]};
   for(let l=-down;l<up;l++){const f=newFloor(l,rd(s.A,2));doc.floors.push(f);doc.cur=f.id;
-    if($('#wShell').checked){const r={id:uid(),x:0,y:0,w:s.w,h:s.h,ad:t('general'),z:l<0?'beton':T.z,walls:null};f.rooms.push(r);makeRoomWalls(r,l<0?'betonarme':T.dis)}}
+    if($('#wShell').checked){const r={id:uid(),x:0,y:0,w:s.w,h:s.h,ad:t('general'),z:l<0?'beton':T.z,walls:null,shell:true};f.rooms.push(r);makeRoomWalls(r,l<0?'betonarme':T.dis)}}
   doc.cur=(doc.floors.find(f=>f.level===0)||doc.floors[0]).id;ui.sel=null;ui.tool='room';
   $('#wiz').classList.remove('on');commit();fit()};
 $('#bNew').onclick=openWiz;

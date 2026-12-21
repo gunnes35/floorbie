@@ -23,4 +23,9 @@ Herkesin kolayca kat planı çizebileceği bir uygulama: ev, karavan, konteynır
 ## Dosyalar / Files
 - `index.html` – uygulamanın tamamı / the whole app
 - `privacy.html` – gizlilik politikası / privacy policy
+- `manifest.json`, `sw.js` – PWA ayarları ve internetsiz çalışma / PWA manifest and offline support
+- `icons/`, `screenshots/` – uygulama simgeleri ve mağaza görselleri / app icons and store screenshots
 - `fonts/` – Schibsted Grotesk yazı tipi (SIL Open Font License, bkz. `fonts/LICENSE`)
+
+> `index.html` değiştiğinde `sw.js` içindeki `VERSION` değerini artırın (ör. `floorbie-v2`), telefonlar yeni sürümü böyle alır.
+> *When `index.html` changes, bump `VERSION` in `sw.js` (e.g. `floorbie-v2`) so phones pick up the new version.*

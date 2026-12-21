@@ -1,0 +1,31 @@
+{
+  "id": "/floorbie/",
+  "name": "Floorbie: Floor Plan Maker",
+  "short_name": "Floorbie",
+  "description": "Draw floor plans for houses, caravans, container homes and tiny houses. Drag to draw rooms and walls, add doors, windows and furniture, choose materials, design every floor and basement, then share or print to scale.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#e7e4df",
+  "theme_color": "#c8371e",
+  "categories": ["productivity", "lifestyle", "utilities", "education"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screenshots/phone-1.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Draw rooms, walls, doors and furniture" },
+    { "src": "screenshots/phone-2.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Material list and area totals" },
+    { "src": "screenshots/wide-1.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Floor plan editor on a large screen" }
+  ],
+  "shortcuts": [
+    { "name": "New plan", "short_name": "New", "url": "./?new", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

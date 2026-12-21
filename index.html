@@ -1096,7 +1096,7 @@ applyLang();
   if(!ix.length&&old&&old.floors&&old.floors.length){curId=uid();doc=old;writeNow();lsDel('ep.doc.v2');ix=pIndex()}
   const want=lsGet('ep.cur',null),pick=ix.find(x=>x.id===want)||ix[0];
   if(pick){const d=lsGet('ep.p.'+pick.id,null);if(d&&d.floors&&d.floors.length){doc=d;curId=pick.id}}})();
-function boot(){if(doc){commit();requestAnimationFrame(fit);if(/[?&]new\b/.test(location.search))openWiz()}else{doc=blankDoc();commit();openWiz()}}
+function boot(){if(doc){convertAll(lang);commit();requestAnimationFrame(fit);if(/[?&]new\b/.test(location.search))openWiz()}else{doc=blankDoc();commit();openWiz()}}
 let asked=false;try{asked=!!localStorage.getItem('ep.langAsked')}catch(e){asked=true}
 if(asked)boot();else{$('#langdlg').classList.add('on');$$('[data-pick]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ep.langAsked','1')}catch(e){}lang=b.dataset.pick;convertAll(lang);try{localStorage.setItem('ep.lang',lang);if(lang==='tr'&&!localStorage.getItem('ep.units'))units='m'}catch(e){if(lang==='tr')units='m'}applyLang();buildWizTypes();$('#langdlg').classList.remove('on');boot()})}
 window.__ep={get doc(){return doc},ui,view};

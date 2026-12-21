@@ -95,7 +95,7 @@ main{grid-area:main;position:relative;overflow:hidden;background:light-dark(#fdf
 :root[data-theme=light] main{background:#fdfbf8}:root[data-theme=dark] main{background:#1c1b19}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 #cv.t-select{cursor:default}#cv.t-select [data-id]{cursor:move}#cv .hdl{cursor:crosshair}
-#cv:not(.t-select){cursor:crosshair}
+#cv:not(.t-select){cursor:crosshair}#cv.panning,#cv.panning [data-id]{cursor:grab}
 #floors{position:absolute;top:32px;left:34px;right:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;pointer-events:none;color:#151412}
 #floors>*{pointer-events:auto}
 .ftab{border:1px solid #d9d4cc;background:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;min-height:36px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -105,6 +105,7 @@ main{grid-area:main;position:relative;overflow:hidden;background:light-dark(#fdf
 .tg{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #d9d4cc;border-radius:999px;padding:5px 11px;font-size:13px;min-height:34px;cursor:pointer}
 .tg input{accent-color:#c8371e;width:16px;height:16px;margin:0}
 #zoom{position:absolute;right:10px;bottom:46px;display:flex;flex-direction:column;gap:4px}
+#zoom button.on{background:#c8371e!important;border-color:#c8371e!important;color:#fff!important}
 #zoom button{width:40px;height:40px;border-radius:10px;border:1px solid #d9d4cc;background:#fff;color:#151412;font-size:18px;font-weight:600;display:grid;place-items:center}
 #qbar{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;display:none;gap:6px;background:#151412;padding:6px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5}
 #qbar.on{display:flex}
@@ -134,7 +135,7 @@ main{grid-area:main;position:relative;overflow:hidden;background:light-dark(#fdf
     <label class="tg"><input type="checkbox" id="oWalls" checked><span data-t="autoWalls"></span></label>
     <label class="tg"><input type="checkbox" id="oGhost" checked><span data-t="ghost"></span></label>
   </div>
-  <div id="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zFit" aria-label="Fit">⤢</button></div>
+  <div id="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zFit" aria-label="Fit">⤢</button><button id="zPan" aria-label="Pan" aria-pressed="false">✋</button></div>
   <div id="qbar" role="toolbar"></div>
   <button id="sideBtn" data-t="props"></button>
   <div id="hint"></div>
@@ -327,7 +328,7 @@ hint_room:'Sürükleyerek bir oda çiz. Duvarları kendiliğinden gelir.',
 hint_wall:'Duvarın başlayacağı yere bas, bitişine kadar sürükle.',
 hint_door:'Kapı koymak için bir duvarın üstüne dokun.',hint_window:'Pencere koymak için bir duvarın üstüne dokun.',hint_opening:'Kapısız açıklık için bir duvara dokun.',
 hint_furniture:'Sağdaki listeden eşyayı seç, ölçüsünü yaz ve Plana ekle düğmesine bas.',hint_text:'Not yazmak istediğin yere dokun.',
-needWall:'Bir duvarın üstüne dokun',holdMove:'Yakaladın, şimdi sürükle',holdTip:' Bir şeyi taşımak için üstüne basılı tut.',project:'Proje',name:'Ad',type:'Tür',area:'Alan',width:'Genişlik',length:'Uzunluk',depth:'Derinlik',wlen:'Duvar boyu',
+needWall:'Bir duvarın üstüne dokun',holdMove:'Yakaladın, şimdi sürükle',holdTip:' Bir şeyi taşımak için üstüne basılı tut. Sayfayı iki parmakla ya da ✋ ile kaydır.',panOn:'Kaydırma açık: tek parmakla sayfayı kaydır. Kapatmak için ✋',panHint:'Kaydırma modu: tek parmakla sayfayı kaydır. Çizime dönmek için ✋ düğmesine bas.',project:'Proje',name:'Ad',type:'Tür',area:'Alan',width:'Genişlik',length:'Uzunluk',depth:'Derinlik',wlen:'Duvar boyu',
 height:'Tavan yüksekliği',floorMat:'Zemin malzemesi',wallMat:'Malzeme',thick:'Kalınlık',owidth:'Genişlik',defIn:'Yeni duvarların malzemesi',defFloor:'Yeni odaların zemini',
 rotate:'Döndür',dup:'Kopyala',flipSide:'Yönü çevir',flipHinge:'Menteşeyi çevir',kind:'Çeşit',size:'Boyut',small:'Küçük',medium:'Orta',large:'Büyük',
 floorsTitle:'Katlar',floorsAbove:'Kaç katlı? (zemin dahil)',floorsBelow:'Eksi (bodrum) kat sayısı',floorName:'Kat adı',
@@ -354,7 +355,7 @@ hint_room:'Drag to draw a room. Its walls appear on their own.',
 hint_wall:'Press where the wall starts and drag to where it ends.',
 hint_door:'Tap on a wall to put a door there.',hint_window:'Tap on a wall to put a window there.',hint_opening:'Tap on a wall for an opening without a door.',
 hint_furniture:'Pick a piece in the list, type its size and press Add to plan.',hint_text:'Tap where you want to write a note.',
-needWall:'Tap on top of a wall',holdMove:'Picked up, now drag it',holdTip:' To move something, press and hold on it.',project:'Project',name:'Name',type:'Type',area:'Area',width:'Width',length:'Length',depth:'Depth',wlen:'Wall length',
+needWall:'Tap on top of a wall',holdMove:'Picked up, now drag it',holdTip:' To move something, press and hold on it. Pan with two fingers or ✋.',panOn:'Panning on: drag with one finger. Tap ✋ to turn it off',panHint:'Pan mode: drag with one finger to move the page. Tap ✋ to go back to drawing.',project:'Project',name:'Name',type:'Type',area:'Area',width:'Width',length:'Length',depth:'Depth',wlen:'Wall length',
 height:'Ceiling height',floorMat:'Floor material',wallMat:'Material',thick:'Thickness',owidth:'Width',defIn:'Material for new walls',defFloor:'Floor for new rooms',
 rotate:'Rotate',dup:'Duplicate',flipSide:'Flip side',flipHinge:'Flip hinge',kind:'Kind',size:'Size',small:'Small',medium:'Medium',large:'Large',
 floorsTitle:'Floors',floorsAbove:'How many floors? (incl. ground)',floorsBelow:'Basement floors',floorName:'Floor name',
@@ -625,7 +626,7 @@ function render(){
   const nb=ui.ghost&&neighbour(F());if(nb)h+=ghostSVG(nb);
   h+=floorSVG(F(),{fs,px,interactive:true,dims:ui.dims,grid:gl,halo:PAL().halo})+overlaySVG(px)+ui.preview;
   world.innerHTML=h;
-  svg.setAttribute('class','t-'+ui.tool);drawRulers();
+  svg.setAttribute('class','t-'+ui.tool+(ui.pan?' panning':''));drawRulers();
 }
 
 function gridSVG(x0,y0,x1,y1,linesOnly){let h='';
@@ -690,7 +691,7 @@ function updateHeader(){
   const pc=f.target?st.total/f.target:0;$('#mbar b').style.width=Math.min(100,pc*100)+'%';
   $('#mbar b').style.background=pc>1.03?'#c8371e':pc>.95?'#2e8b57':'#b7791f';
   $('#mtxt').textContent=A(st.total)+' '+t('drawn')+(f.target?(st.total>f.target*1.03?' · '+t('over'):''):'');
-  $('#hint').textContent=t('hint_'+ui.tool)+(ui.tool==='select'?'':t('holdTip'));
+  $('#hint').textContent=ui.pan?t('panHint'):t('hint_'+ui.tool)+(ui.tool==='select'?'':t('holdTip'));
   $('#bLang').textContent=lang==='tr'?'EN':'TR';
   $('#sideBtn').textContent=t(ui.tab==='items'?'items':ui.tab==='list'?'list':'props');
 }
@@ -796,7 +797,7 @@ function delSel(){const s=ui.sel&&find(ui.sel);if(!s)return;pushHist();const f=F
   else if(s.k==='rooms'){(s.o.walls||[]).forEach(id=>id&&delWall(id));f.rooms=f.rooms.filter(r=>r.id!==s.o.id)}
   else f[s.k]=f[s.k].filter(x=>x.id!==s.o.id);
   ui.sel=null;commit()}
-function setTool(k){ui.tool=k;if(k==='furniture'){ui.tab='items';openSide(true)}cancelAct();commit()}
+function setTool(k){ui.tool=k;if(ui.pan){ui.pan=false;$('#zPan').classList.remove('on');$('#zPan').setAttribute('aria-pressed','false')}if(k==='furniture'){ui.tab='items';openSide(true)}cancelAct();commit()}
 function cancelAct(){if(act&&act.hold)clearTimeout(act.hold.tm);if(act&&act.moved&&hist.length){doc=JSON.parse(hist.pop())}act=null;ui.preview=''}
 function openSide(v){$('#side').classList.toggle('open',v)}
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -817,7 +818,7 @@ svg.addEventListener('pointerdown',e=>{
   if(pts.size===2){cancelAct();const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2,v:{...view}};render();return}
   if(pts.size>2)return;
   const p=toWorld(e),hEl=e.target.closest('[data-h]'),el=e.target.closest('[data-id]');
-  if(e.button===1||spaceDown){act={k:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};return}
+  if(e.button===1||e.button===2||spaceDown||ui.pan){act={k:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};return}
   const tool=ui.tool;
   if(tool==='select'){
     if(hEl&&ui.sel){const s=find(ui.sel);const h=hEl.dataset.h;
@@ -830,7 +831,7 @@ svg.addEventListener('pointerdown',e=>{
   const ht=el&&find(el.dataset.id);
   if(tool==='wall'){const a=snapPoint(p);act={k:'dw',a,b:a}}
   else if(tool==='room'){const a=snapPoint(p);act={k:'dr',a,b:a}}
-  else if(tool==='door'||tool==='window'||tool==='opening'||tool==='text')act={k:'place',tool,p};
+  else if(tool==='door'||tool==='window'||tool==='opening'||tool==='text')act={k:'place',tool,p,sx:e.clientX,sy:e.clientY};
   else act={k:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};
   if(ht)armHold(ht,e,p);
 });
@@ -854,6 +855,7 @@ svg.addEventListener('pointermove',e=>{
     view.s=s;view.x=ox-(ox-pinch.v.x)*k+(mx-pinch.mx);view.y=oy-(oy-pinch.v.y)*k+(my-pinch.my);render();return}
   if(!act){if(!pinch){ui.cur=toWorld(e);drawRulers()}return}const p=toWorld(e);ui.cur=p;
   if(act.hold){if(Math.hypot(e.clientX-act.hold.x,e.clientY-act.hold.y)<7)return;clearTimeout(act.hold.tm);act.hold=null;if(act.k==='place')act={k:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y}}
+  if(act.k==='place'){if(Math.hypot(e.clientX-act.sx,e.clientY-act.sy)<7)return;act={k:'pan',sx:act.sx,sy:act.sy,vx:view.x,vy:view.y}}
   if(act.k==='pan'){view.x=act.vx+e.clientX-act.sx;view.y=act.vy+e.clientY-act.sy;render();return}
   if(act.k==='dw'){act.b=snapWallEnd(act.a,p);ui.span={x0:Math.min(act.a.x,act.b.x),x1:Math.max(act.a.x,act.b.x),y0:Math.min(act.a.y,act.b.y),y1:Math.max(act.a.y,act.b.y)};ui.cur=act.b;ui.preview=wallPrev(act.a,act.b);render();return}
   if(act.k==='dr'){act.b=snapPoint(p);ui.span={x0:Math.min(act.a.x,act.b.x),x1:Math.max(act.a.x,act.b.x),y0:Math.min(act.a.y,act.b.y),y1:Math.max(act.a.y,act.b.y)};ui.cur=act.b;ui.preview=roomPrev(act.a,act.b);render();return}
@@ -936,6 +938,8 @@ $('#oDims').addEventListener('change',e=>{ui.dims=e.target.checked;render()});
 $('#oWalls').addEventListener('change',e=>{ui.roomWalls=e.target.checked});
 $('#oGhost').addEventListener('change',e=>{ui.ghost=e.target.checked;render()});
 $('#hUndo').onclick=undo;$('#hRedo').onclick=redo;
+svg.addEventListener('contextmenu',e=>e.preventDefault());
+$('#zPan').onclick=()=>{ui.pan=!ui.pan;$('#zPan').classList.toggle('on',ui.pan);$('#zPan').setAttribute('aria-pressed',ui.pan);updateHeader();if(ui.pan)toast(t('panOn'))};
 $('#zIn').onclick=()=>zoomBy(1.25);$('#zOut').onclick=()=>zoomBy(.8);$('#zFit').onclick=fit;
 $('#qbar').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const s=ui.sel&&find(ui.sel);if(!s)return;const q=b.dataset.q;
   if(q==='turn'){pushHist();turnDoor(s.o);commit()}

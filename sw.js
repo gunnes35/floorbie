@@ -1,6 +1,6 @@
 // Floorbie service worker: keeps the app usable without internet.
 // Change VERSION whenever the app files change, so phones pick up the new version.
-const VERSION = 'floorbie-v10';
+const VERSION = 'floorbie-v11';
 const FILES = [
   './',
   './index.html',

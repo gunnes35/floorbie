@@ -28,6 +28,8 @@ button{cursor:pointer}
 <body>
 
 <style>
+.slg{font-size:12.5px;font-weight:500;color:var(--mut);letter-spacing:0;margin-left:2px;align-self:flex-end;padding-bottom:3px}
+@media (max-width:1640px){.brand .slg{display:none}}
 header{grid-area:top;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--pn);border-bottom:1px solid var(--ln);flex-wrap:wrap}
 .brand{font-weight:800;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .brand i{width:22px;height:22px;background:var(--ac);display:inline-block;clip-path:polygon(0 45%,50% 0,100% 45%,100% 100%,0 100%)}
@@ -44,13 +46,13 @@ header{grid-area:top;display:flex;align-items:center;gap:10px;padding:calc(8px +
 .btn:hover{border-color:var(--ink)}
 .btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
 .btn svg{width:18px;height:18px}
-@media (max-width:1480px){.acts .btn span{display:none}.acts .btn.lbl span{display:inline}}
+@media (max-width:1700px){.acts .btn span{display:none}.acts .btn.lbl span{display:inline}}
 @media (max-width:1400px){#mbar{display:none}#pname{width:150px}}
 @media (max-width:760px){header{gap:6px;padding:6px 8px}.brand{font-size:17px}#pname{flex:1;width:auto;font-size:15px}#meter{order:5;flex:1 1 100%;justify-content:space-between;padding:3px 8px}.ur{order:6}.acts{order:7;gap:4px}.ur{gap:4px}header .btn{min-height:38px;padding:6px 8px}.ur,#selUnit,#bLang,#bNew,#bOpen,#bPdf,#bImg{display:none}.acts{flex:1 1 100%;justify-content:space-between}}@media (max-width:900px){#pname{width:130px}#mbar{display:none}}
 </style>
 <header>
   <button class="btn" id="bMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <div class="brand"><i></i>Floorbie</div>
+  <div class="brand"><i></i>Floorbie<small class="slg" data-t="slogan"></small></div>
   <input id="pname" aria-label="Project name" maxlength="60">
   <div id="meter">
     <label for="target" data-t="targetFloor"></label>
@@ -195,7 +197,7 @@ table.ls td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:
 #dScrim.on{opacity:1;pointer-events:auto}
 #drawer{position:fixed;top:0;left:0;bottom:0;width:min(360px,88vw);background:var(--pn);z-index:41;transform:translateX(-102%);transition:transform .25s;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 18px 24px;box-shadow:8px 0 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px}
 #drawer.on{transform:none}
-.dhead{display:flex;align-items:center;justify-content:space-between}.dhead b{font-size:26px;letter-spacing:-.02em}
+.dhead{display:flex;align-items:center;justify-content:space-between}.dhead b{font-size:26px;letter-spacing:-.02em}.dslg{color:var(--ac);font-weight:600;font-size:15px;margin-top:2px}
 .dx{width:48px;height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);font-size:20px}
 .dnote{color:var(--mut);margin:2px 0 4px;font-size:15px}
 #drawer h4{margin:14px 0 2px;font-size:17px}
@@ -210,7 +212,7 @@ table.ls td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:
 .pitem .pd.arm{background:var(--ac);color:#fff;width:auto;padding:0 10px;font-size:12px;font-weight:600}
 .dver{margin:0;color:var(--mut)}
 .dfoot{margin-top:10px;border-top:1px solid var(--ln);padding-top:12px}.dfoot p{margin:0 0 8px;color:var(--mut);font-size:14px}.dfoot .down{color:var(--ink);font-weight:700;font-size:15px}
-.lbox{text-align:center;max-width:420px}.lmark{display:flex;justify-content:center;margin:6px 0 10px}.lmark i{width:64px;height:64px;background:var(--ac);clip-path:polygon(0 45%,50% 0,100% 45%,100% 100%,0 100%)}
+.lbox{text-align:center;max-width:420px}.lslg{color:var(--ac);font-weight:700;font-size:18px;margin:4px 0 6px;line-height:1.35}.lslg span{font-size:15px;font-weight:600;opacity:.85}.lmark{display:flex;justify-content:center;margin:6px 0 10px}.lmark i{width:64px;height:64px;background:var(--ac);clip-path:polygon(0 45%,50% 0,100% 45%,100% 100%,0 100%)}
 .lbtns{display:grid;gap:10px;margin-top:16px}.lbtns .btn{justify-content:center;min-height:56px;font-size:18px;font-weight:700;letter-spacing:.04em}
 .glist{padding-left:22px;margin:12px 0 18px}.glist li{margin:0 0 10px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ftab:not(.on),:root:not([data-theme=light]) .tg,:root:not([data-theme=light]) #zoom button{background:#2a2825;color:#efece6;border-color:#3a3732}}
@@ -267,7 +269,7 @@ table.ls td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:
 </div>
 <div id="dScrim"></div>
 <aside id="drawer" aria-hidden="true">
-  <div class="dhead"><b>Floorbie</b><button class="dx" id="dClose" aria-label="Close">✕</button></div>
+  <div class="dhead"><div><b>Floorbie</b><div class="dslg" data-t="slogan"></div></div><button class="dx" id="dClose" aria-label="Close">✕</button></div>
   <p class="dnote" data-t="localNote"></p>
   <h4 data-t="myProjects"></h4>
   <button class="dbtn red" id="dNew">+ <span data-t="newProject"></span></button>
@@ -289,6 +291,7 @@ table.ls td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:
   <div class="mbox lbox">
     <div class="lmark"><i></i></div>
     <h2>Floorbie</h2>
+    <p class="lslg">Projeni kendin çiz<br><span>Draw your own project</span></p>
     <p class="note">Choose your language · Dilinizi seçin</p>
     <div class="lbtns"><button class="btn pri" data-pick="en">ENGLISH</button><button class="btn pri" data-pick="tr">TÜRKÇE</button></div>
   </div>
@@ -344,7 +347,7 @@ start:'Başla',cancel:'Vazgeç',std:'Standart ölçü',dimsNote:(w,h)=>'Dış ö
 sumFloors:'Zemin kaplaması',sumWalls:'Duvarlar',sumOpen:'Kapı ve pencereler',sumItems:'Eşyalar',sumRooms:'Odalar',total:'Toplam alan',allFloors:'Tüm katlar',thisFloor:'Bu kat',
 extra:'%10 fireyle',wallFace:'duvar yüzü',copyList:'Listeyi kopyala',copied:'Panoya kopyalandı',noRooms:'Bu katta henüz oda yok. Soldan Oda aracını seçip sürükleyerek çiz.',
 saved:'Dosya kaydedildi',declined:'İndirme iptal edildi',noDl:'İndirme bu görünümde kullanılamıyor. Claude içinde aç.',opened:'Proje açıldı',bad:'Dosya okunamadı',
-pcs:'adet',measure:'Mezura',hint_measure:'Ölçmek istediğin yerin başına bas ve sürükle, uzunluk canlı görünür. Bırakınca ölçü ekranda kalır.',clearMeasures:'Ölçüleri temizle',optional:'isteğe bağlı',dimsOpt:'İstersen genişlik ve uzunluğu da yaz: m² kendiliğinden hesaplanır.',outerW:'Dış genişlik',outerL:'Dış uzunluk',outerHelp:'Zeminin dış ölçüleri. Yazınca zemin bu ölçüye gelir ve kat hedefi güncellenir.',zoneTip:'Proje dışında sürükleyince sayfa kayar. Dışarıya çizmek için çizime projenin kenarından başla.',menu:'Menü',localNote:'Bulut kaydı kapalı. Projeleriniz bu cihazda saklanır.',myProjects:'Projelerim',newProject:'Yeni proje',fileH:'Dosya',projName:'Proje adı',helpH:'Yardım',guide:'Kullanım kılavuzu',verH:'Sürüm',langH:'Dil',
+pcs:'adet',slogan:'Projeni kendin çiz',measure:'Mezura',hint_measure:'Ölçmek istediğin yerin başına bas ve sürükle, uzunluk canlı görünür. Bırakınca ölçü ekranda kalır.',clearMeasures:'Ölçüleri temizle',optional:'isteğe bağlı',dimsOpt:'İstersen genişlik ve uzunluğu da yaz: m² kendiliğinden hesaplanır.',outerW:'Dış genişlik',outerL:'Dış uzunluk',outerHelp:'Zeminin dış ölçüleri. Yazınca zemin bu ölçüye gelir ve kat hedefi güncellenir.',zoneTip:'Proje dışında sürükleyince sayfa kayar. Dışarıya çizmek için çizime projenin kenarından başla.',menu:'Menü',localNote:'Bulut kaydı kapalı. Projeleriniz bu cihazda saklanır.',myProjects:'Projelerim',newProject:'Yeni proje',fileH:'Dosya',projName:'Proje adı',helpH:'Yardım',guide:'Kullanım kılavuzu',verH:'Sürüm',langH:'Dil',
 owner:'Uygulama Sahibi: GÜNEŞ GÖRDÜK',rights:'Her hakkı saklıdır. Yapımcı bu programı istediği gibi değiştirme hakkına sahiptir.',onDevice:'Bu cihazda',delSure:'Silinsin mi? Tekrar bas',noProjects:'Henüz kayıtlı proje yok.',close:'Kapat',
 guideSteps:['<b>Oda çiz:</b> Soldaki <b>Oda</b> aracını seç, parmağınla ya da fareyle sürükle. Duvarları kendiliğinden gelir.','<b>Duvar çiz:</b> <b>Duvar</b> aracıyla başlangıçtan bitişe sürükle. <b>Düz duvar</b> açıksa dümdüz çizilir, ucu yakındaki duvara yapışır.','<b>Kapı ve pencere:</b> Aracı seç, duvarın üstüne dokun. Kapıyı seçip alttaki <b>↻ Çevir</b> ile yönünü değiştir.','<b>Eşya:</b> <b>Eşyalar</b> sekmesinden bir eşya seç, ölçüsünü yaz, <b>Plana ekle</b>.','<b>Taşımak:</b> <b>Seç</b> aracıyla sürükle ya da herhangi bir araçta bir şeyin üstüne basılı tut.','<b>Ölçü ve m²:</b> Bir odayı seç, genişlik, uzunluk ya da alanını yaz.','<b>Katlar:</b> Planın üstündeki <b>+ Üste kat ekle</b> ve <b>+ Alta bodrum ekle</b> düğmeleri.','<b>Kaydet, PDF, Paylaş:</b> Bu menüden ya da üst çubuktan. Çizimler cihazda kendiliğinden saklanır.'],wallJoined:'Duvar karşıdaki duvara uzatıldı, kapı yerine oturdu',turn:'Çevir',settings:'Ayarlar',turnHint:'Her basışta kapı başka yöne döner',saveT:'Projeyi dosya olarak kaydet',langL:'Dil',unitL:'Birim',share:'Paylaş',shTitle:'Ne paylaşmak istiyorsun?',shImg:'Resim (PNG)',shImgD:'Herkes açabilir, WhatsApp ve sosyal medya için en kolayı',shPdf:'PDF',shPdfD:'Yazdırmaya hazır, ölçekli sayfalar',shProj:'Proje dosyası',shProjD:'Karşı taraf Floorbie ile açıp çizime devam edebilir',shText:'Floorbie ile çizdiğim plan',noShare:'Bu tarayıcı paylaşmayı desteklemiyor, dosya indirildi. Oradan gönderebilirsin.',makeShare:'PDF oluştur ve paylaş',print:'PDF / Yazdır',pTitle:'Çıktı al',paper:'Kağıt',orient:'Yön',auto:'Otomatik',portrait:'Dikey',landscape:'Yatay',scale:'Ölçek',fitPage:'Sayfaya sığdır',floorsSel:'Katlar',allF:'Tüm katlar',thisF:'Sadece bu kat',withList:'Malzeme listesini ekle',make:'PDF oluştur',making:'Hazırlanıyor…',pNote:'Seçilen ölçek sayfaya sığmazsa o kat sayfaya sığdırılır ve yaklaşık ölçeği yazılır.',fitted:'sayfaya sığdırıldı',dateL:'Tarih',pageL:'Sayfa',matList:'Malzeme listesi',ortho:'Düz duvar',units:'Birim',addPick:'Plana ekle',pickHint:'Bir eşyaya dokun, ölçüsünü yaz, sonra Plana ekle düğmesine bas.',imperialHint:'ft veya 10\' 6" gibi',m:'m',sel_room:'Oda',sel_wall:'Duvar',sel_open:'Açıklık',sel_item:'Eşya',sel_label:'Yazı',newText:'Not',
 projHelp:'Bir şey seçince ayarları burada görünür. Odayı seçip alanını yazarak büyüklüğünü değiştirebilirsin.',over:'hedefi aştın',left:'kaldı',
@@ -371,7 +374,7 @@ start:'Start',cancel:'Cancel',std:'Standard size',dimsNote:(w,h)=>'Outer size ab
 sumFloors:'Floor finishes',sumWalls:'Walls',sumOpen:'Doors and windows',sumItems:'Furniture',sumRooms:'Rooms',total:'Total area',allFloors:'All floors',thisFloor:'This floor',
 extra:'with 10% waste',wallFace:'wall face',copyList:'Copy list',copied:'Copied to clipboard',noRooms:'No rooms on this floor yet. Pick the Room tool on the left and drag to draw one.',
 saved:'File saved',declined:'Download cancelled',noDl:'Downloads are not available in this view. Open it inside Claude.',opened:'Project opened',bad:'Could not read the file',
-pcs:'pcs',measure:'Measure',hint_measure:'Press where you want to start measuring and drag; the length shows live. Release and the measurement stays on screen.',clearMeasures:'Clear measurements',optional:'optional',dimsOpt:'You can also type the width and length: the area is worked out for you.',outerW:'Outer width',outerL:'Outer length',outerHelp:'The outer size of the floor. Type it and the floor takes this size; the floor target updates.',zoneTip:'Dragging outside the project pans the page. To draw outside, start at the edge of the project.',menu:'Menu',localNote:'Cloud saving is off. Your projects are stored on this device.',myProjects:'My projects',newProject:'New project',fileH:'File',projName:'Project name',helpH:'Help',guide:'User guide',verH:'Version',langH:'Language',
+pcs:'pcs',slogan:'Draw your own project',measure:'Measure',hint_measure:'Press where you want to start measuring and drag; the length shows live. Release and the measurement stays on screen.',clearMeasures:'Clear measurements',optional:'optional',dimsOpt:'You can also type the width and length: the area is worked out for you.',outerW:'Outer width',outerL:'Outer length',outerHelp:'The outer size of the floor. Type it and the floor takes this size; the floor target updates.',zoneTip:'Dragging outside the project pans the page. To draw outside, start at the edge of the project.',menu:'Menu',localNote:'Cloud saving is off. Your projects are stored on this device.',myProjects:'My projects',newProject:'New project',fileH:'File',projName:'Project name',helpH:'Help',guide:'User guide',verH:'Version',langH:'Language',
 owner:'App owner: GÜNEŞ GÖRDÜK',rights:'All rights reserved. The developer reserves the right to change this program as they see fit.',onDevice:'On this device',delSure:'Delete it? Press again',noProjects:'No saved projects yet.',close:'Close',
 guideSteps:['<b>Draw a room:</b> pick the <b>Room</b> tool on the left and drag with your finger or mouse. Its walls appear on their own.','<b>Draw a wall:</b> with the <b>Wall</b> tool, drag from start to end. With <b>Straight walls</b> on it stays straight, and its end sticks to a nearby wall.','<b>Doors and windows:</b> pick the tool and tap on a wall. Select a door and use <b>↻ Turn</b> below to change its direction.','<b>Furniture:</b> choose a piece in the <b>Furniture</b> tab, type its size, then <b>Add to plan</b>.','<b>Moving:</b> drag with the <b>Select</b> tool, or press and hold on something with any tool.','<b>Sizes and area:</b> select a room and type its width, length or area.','<b>Floors:</b> the <b>+ Add floor above</b> and <b>+ Add basement below</b> buttons above the plan.','<b>Save, PDF, Share:</b> from this menu or the top bar. Drawings are kept on the device automatically.'],wallJoined:'The wall was extended to meet the next wall so the door fits',turn:'Turn',settings:'Settings',turnHint:'Each tap turns the door another way',saveT:'Save the project as a file',langL:'Language',unitL:'Units',share:'Share',shTitle:'What do you want to share?',shImg:'Image (PNG)',shImgD:'Anyone can open it; easiest for WhatsApp and social media',shPdf:'PDF',shPdfD:'Ready to print, pages to scale',shProj:'Project file',shProjD:'The other person can open it in Floorbie and keep drawing',shText:'A plan I drew with Floorbie',noShare:'This browser cannot share, so the file was downloaded. You can send it from there.',makeShare:'Make PDF and share',print:'PDF / Print',pTitle:'Print',paper:'Paper',orient:'Orientation',auto:'Automatic',portrait:'Portrait',landscape:'Landscape',scale:'Scale',fitPage:'Fit to page',floorsSel:'Floors',allF:'All floors',thisF:'This floor only',withList:'Add the material list',make:'Make PDF',making:'Preparing…',pNote:'If a floor does not fit at the chosen scale, it is fitted to the page and its approximate scale is written.',fitted:'fitted to page',dateL:'Date',pageL:'Page',matList:'Material list',ortho:'Straight walls',units:'Units',addPick:'Add to plan',pickHint:'Tap a piece, type its size, then press Add to plan.',imperialHint:'feet, or like 10\' 6"',m:'m',sel_room:'Room',sel_wall:'Wall',sel_open:'Opening',sel_item:'Furniture',sel_label:'Text',newText:'Note',
 projHelp:'Select something to see its settings here. Select a room and type its area to resize it.',over:'over target',left:'to go',
@@ -996,7 +999,7 @@ function exportSVG(){
     maxW=Math.max(maxW,80+(b.w+2*pad)*PXM);y+=(b.h+2*pad)*PXM+40}
   y+=10;parts+=`<g transform="translate(40 ${y})"><rect width="${PXM*(imp()?FT*3:1)}" height="8" fill="#151412"/><text x="${PXM*(imp()?FT*3:1)+10}" y="9" font-size="16" fill="#6b665e">${imp()?"3'":"1 m"}</text></g>`;y+=40;
   const tot=doc.floors.reduce((s,f)=>s+stats(f).total,0);
-  return{w:Math.ceil(maxW),h:Math.ceil(y),s:`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(maxW)}" height="${Math.ceil(y)}" font-family="Schibsted Grotesk, Arial, sans-serif">${svg.querySelector('defs').outerHTML}<rect width="100%" height="100%" fill="#fbfaf7"/><rect width="100%" height="6" fill="#c8371e"/><text x="40" y="52" font-size="32" font-weight="800" fill="#151412">${esc(doc.name)}</text><text x="${Math.ceil(maxW)-40}" y="52" font-size="18" text-anchor="end" fill="#6b665e">${esc(S[lang].types[doc.type]||'')} · ${A(tot)} · Floorbie</text>${parts}</svg>`}}
+  return{w:Math.ceil(maxW),h:Math.ceil(y),s:`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(maxW)}" height="${Math.ceil(y)}" font-family="Schibsted Grotesk, Arial, sans-serif">${svg.querySelector('defs').outerHTML}<rect width="100%" height="100%" fill="#fbfaf7"/><rect width="100%" height="6" fill="#c8371e"/><text x="40" y="52" font-size="32" font-weight="800" fill="#151412">${esc(doc.name)}</text><text x="${Math.ceil(maxW)-40}" y="52" font-size="18" text-anchor="end" fill="#6b665e">${esc(S[lang].types[doc.type]||'')} · ${A(tot)} · Floorbie — ${esc(t('slogan'))}</text>${parts}</svg>`}}
 async function pngBlob(){const ex=exportSVG();const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ex.s);
   try{await img.decode()}catch(e){return{name:safeName()+'.svg',data:ex.s}}
   const sc=Math.min(2,6000/Math.max(ex.w,ex.h)),c=document.createElement('canvas');c.width=ex.w*sc;c.height=ex.h*sc;const g=c.getContext('2d');g.scale(sc,sc);g.drawImage(img,0,0);

@@ -18,14 +18,17 @@ def bas(yazi, bekle=2, dene=6):
         time.sleep(1.5)
     print('BULUNAMADI', yazi); return False
 P = 'com.floorbie.app'
-sh('logcat', '-c'); sh('shell', 'am', 'start', '-W', '-n', P + '/.MainActivity'); time.sleep(12); resim('acilis')
+sh('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed'); sh('logcat', '-c'); sh('shell', 'am', 'start', '-W', '-n', P + '/.MainActivity'); time.sleep(12); resim('acilis')
 bas('TÜRKÇE', 4); resim('sihirbaz')
 for _ in range(3): sh('shell', 'input', 'swipe', '540', '1700', '540', '500', '250'); time.sleep(1)
 bas('Başla', 4); resim('plan')
 bas('Paylaş'); resim('paylas'); bas('Resim \\(PNG\\).*'); resim('hak'); bas('Reklam izle.*', 12); resim('reklam')
 time.sleep(25); resim('reklam-sonu')
 open('deneme/reklam.xml', 'w').write(agac())
-if not bas('Close|Close Ad|Kapat|close', 5, 2): sh('shell', 'input', 'keyevent', '4'); time.sleep(4)
+for x, y in [(1010, 190), (1010, 130), (70, 190), (1010, 70)]:
+    if 'com.google.android.gms.ads.AdActivity' not in sh('shell', 'dumpsys', 'activity', 'top').decode('utf8', 'ignore'): break
+    if not bas('Close|Close Ad|Kapat|close|Interstitial close button', 4, 1): sh('shell', 'input', 'tap', str(x), str(y)); time.sleep(4)
+    resim('kapat')
 resim('paylasim'); sh('shell', 'input', 'keyevent', '4'); time.sleep(2)
 bas('Kaydet', 3); resim('kaydet'); print(sh('shell', 'ls', '-la', '/sdcard/Download/Floorbie').decode())
 print(sh('shell', 'run-as', P, 'cat', 'shared_prefs/hak.xml').decode())

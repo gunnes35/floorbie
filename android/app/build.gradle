@@ -1,5 +1,8 @@
 plugins { id 'com.android.application' }
 
+def gercek = project.property('gercekReklam') == 'true'
+def kimlik = gercek ? 'gercek' : 'deneme'
+
 android {
     namespace 'com.floorbie.app'
     compileSdk 36
@@ -7,10 +10,10 @@ android {
         applicationId 'com.floorbie.app'
         minSdk 24
         targetSdk 36
-        versionCode 100
-        versionName '1.4.0'
-        manifestPlaceholders = [admobUygulama: project.property('admobUygulama')]
-        buildConfigField 'String', 'ODUL', "\"${project.property('admobOdul')}\""
+        versionCode gercek ? 102 : 101
+        versionName gercek ? '1.4.2' : '1.4.1'
+        manifestPlaceholders = [admobUygulama: project.property(kimlik + 'Uygulama')]
+        buildConfigField 'String', 'ODUL', "\"${project.property(kimlik + 'Odul')}\""
     }
     buildFeatures { buildConfig true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

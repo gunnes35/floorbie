@@ -25,6 +25,8 @@ jobs:
           mkdir -p play
           cp android/app/build/outputs/bundle/release/app-release.aab play/
           cp android/app/build/outputs/apk/release/app-release-unsigned.apk play/app-release.apk
+          gradle -p android bundleRelease -PgercekReklam=true --no-daemon
+          cp android/app/build/outputs/bundle/release/app-release.aab play/app-release-gercek.aab
       - name: Ön sürüm olarak koy
         env:
           GH_TOKEN: ${{ github.token }}

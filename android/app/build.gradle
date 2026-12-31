@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.floorbie.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.floorbie.app'
+        minSdk 24
+        targetSdk 36
+        versionCode 100
+        versionName '1.4.0'
+        manifestPlaceholders = [admobUygulama: project.property('admobUygulama')]
+        buildConfigField 'String', 'ODUL', "\"${project.property('admobOdul')}\""
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
+
+// Uygulamanın sayfası depo kökünde durur, pakete buradan kopyalanır.
+abstract class WebKopya extends DefaultTask {
+    @InputFiles abstract ConfigurableFileCollection getSayfa()
+    @InputDirectory abstract DirectoryProperty getYazi()
+    @OutputDirectory abstract DirectoryProperty getCikti()
+    @Inject abstract FileSystemOperations getFs()
+    @TaskAction void kopyala() {
+        fs.sync {
+            into cikti
+            from(sayfa) { into 'www' }
+            from(yazi) { into 'www/fonts' }
+        }
+    }
+}
+def kok = rootProject.projectDir.parentFile
+androidComponents.onVariants(androidComponents.selector().all()) { v ->
+    def t = tasks.register("web${v.name.capitalize()}", WebKopya) {
+        sayfa.from(new File(kok, 'index.html'))
+        yazi.set(new File(kok, 'fonts'))
+    }
+    v.sources.assets.addGeneratedSourceDirectory(t) { it.cikti }
+}
+
+dependencies {
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'com.android.billingclient:billing:9.1.0'
+    implementation 'com.google.android.gms:play-services-ads:25.4.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+}

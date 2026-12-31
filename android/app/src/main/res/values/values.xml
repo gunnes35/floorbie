@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Floorbie</string>
+    <color name="marka">#C8371E</color>
+    <color name="zemin">#FFFFFF</color>
+    <bool name="acik">true</bool>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/marka</item>
+        <item name="android:colorAccent">@color/marka</item>
+        <item name="android:windowBackground">@color/zemin</item>
+    </style>
+</resources>

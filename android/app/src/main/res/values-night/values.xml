@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zemin">#211F1C</color>
+    <bool name="acik">false</bool>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/marka</item>
+        <item name="android:colorAccent">@color/marka</item>
+        <item name="android:windowBackground">@color/zemin</item>
+    </style>
+</resources>

@@ -31,3 +31,39 @@ jobs:
         run: |
           gh release delete play-paket --yes --cleanup-tag || true
           gh release create play-paket play/* --prerelease --target "$GITHUB_SHA" --title "Google Play paketi" --notes "Google Play hazırlığı için imzasız ara dosyalar."
+
+  # Uygulamayı öykünücüde açıp çıktı akışını dener; resimler ve günlük "play-deneme" ön sürümüne konur.
+  deneme:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paketi al ve deneme için geçici anahtarla imzala
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p deneme && gh release download play-paket -p app-release.apk -D deneme
+          keytool -genkeypair -keystore g.ks -storepass gecici1 -alias g -keyalg RSA -dname CN=g -validity 2
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $B/zipalign -f -p 4 deneme/app-release.apk d.apk
+          $B/apksigner sign --ks g.ks --ks-pass pass:gecici1 d.apk
+          rm deneme/app-release.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -camera-back none
+          script: |
+            adb install -r d.apk
+            python3 android/deneme/dene.py | tee deneme/sonuc.txt
+      - name: Sonuçları koy
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete play-deneme --yes --cleanup-tag || true
+          gh release create play-deneme deneme/* --prerelease --target "$GITHUB_SHA" --title "Öykünücü denemesi" --notes "Otomatik deneme görüntüleri."

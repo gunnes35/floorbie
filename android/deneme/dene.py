@@ -19,9 +19,12 @@ def bas(yazi, bekle=2, dene=6):
     print('BULUNAMADI', yazi); return False
 P = 'com.floorbie.app'
 sh('logcat', '-c'); sh('shell', 'am', 'start', '-W', '-n', P + '/.MainActivity'); time.sleep(12); resim('acilis')
-bas('TÜRKÇE'); resim('sihirbaz'); bas('Başla'); resim('plan')
+bas('TÜRKÇE', 4); resim('sihirbaz')
+for _ in range(3): sh('shell', 'input', 'swipe', '540', '1700', '540', '500', '250'); time.sleep(1)
+bas('Başla', 4); resim('plan')
 bas('Paylaş'); resim('paylas'); bas('Resim \\(PNG\\).*'); resim('hak'); bas('Reklam izle.*', 12); resim('reklam')
 time.sleep(25); resim('reklam-sonu')
+open('deneme/reklam.xml', 'w').write(agac())
 if not bas('Close|Close Ad|Kapat|close', 5, 2): sh('shell', 'input', 'keyevent', '4'); time.sleep(4)
 resim('paylasim'); sh('shell', 'input', 'keyevent', '4'); time.sleep(2)
 bas('Kaydet', 3); resim('kaydet'); print(sh('shell', 'ls', '-la', '/sdcard/Download/Floorbie').decode())
